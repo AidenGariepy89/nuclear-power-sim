@@ -12,6 +12,7 @@ import { usePower } from "../components/PowerProvider";
 import { useLogs } from "../components/LogsProvider";
 import { useFuel } from "../components/FuelProvider";
 import { useRodData } from "../components/RodDataProvider";
+import { fToC } from "../types/Temperature";
 
 function Dashboard() {
     const theme = useTheme();
@@ -44,7 +45,9 @@ function Dashboard() {
                 <Typography sx={{ textAlign: "center", margin: "10px" }}>{plantName}</Typography>
 
                 <div style={{
-                    display: "flex",
+                    display: "grid",
+                    gridTemplateColumns: "auto auto auto auto",
+                    gridTemplateRows: "auto auto auto",
                     gap: "20px",
                     padding: "20px",
                     flexWrap: "wrap",
@@ -91,7 +94,7 @@ function CoolantTest() {
     const { reactors } = useReactor();
 
     return (
-        <div>
+        <div style={{ fontSize: "12px" }}>
             Coolant
             {loading ? <Loading /> : reactors.map(r => 
                 <div key={r.id}>
@@ -107,7 +110,7 @@ function RStateTest() {
     const { reactors } = useReactor();
 
     return (
-        <div>
+        <div style={{ fontSize: "12px" }}>
             State
             {loading ? <Loading /> : reactors.map(r => 
                 <div key={r.id}>
@@ -123,7 +126,7 @@ function TempTest() {
     const { reactors } = useReactor();
 
     return (
-        <div>
+        <div style={{ fontSize: "12px" }}>
             Temperature
             {loading ? <Loading /> : reactors.map(r => { 
                 if (temp[r.id] === undefined || temp[r.id].regions.length === 0) {
@@ -136,10 +139,14 @@ function TempTest() {
 
                 const last = temp[r.id].regions[temp[r.id].regions.length - 1];
                 const unit = temp[r.id].preferedUnits === "fahrenheit" ? "F" : "C";
+                let val = last.values[last.values.length - 1];
+                if (unit === "C") {
+                    val = fToC(val);
+                }
 
                 return (
                     <div key={r.id}>
-                        {r.name} : {`${last.values[last.values.length - 1] ?? "No Data"}°${unit}`} [{last.status}]
+                        {r.name} : {`${val ?? "No Data"}°${unit}`} [{last.status}]
                     </div>
                 );
             })}
@@ -152,7 +159,7 @@ function PowerTest() {
     const { reactors } = useReactor();
 
     return (
-        <div>
+        <div style={{ fontSize: "12px" }}>
             Power
             {loading ? <Loading /> : reactors.map(r => 
                 <div key={r.id}>
@@ -209,7 +216,7 @@ function FuelTest() {
     const { reactors } = useReactor();
 
     return (
-        <div>
+        <div style={{ fontSize: "12px" }}>
             Fuel
             {loading ? <Loading /> : reactors.map(r => 
                 <div key={r.id}>
@@ -225,7 +232,7 @@ function RodsTest() {
     const { reactors } = useReactor();
 
     return (
-        <div>
+        <div style={{ fontSize: "12px" }}>
             Rods
             {loading ? <Loading /> : reactors.map(r => 
                 <div key={r.id}>

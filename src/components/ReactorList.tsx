@@ -8,6 +8,7 @@ import { useReactorState } from "./ReactorStateProvider";
 import { useTemperatureStatus } from "./TemperatureProvider";
 import Blink from "./Blink";
 import type Reactor from "../types/Reactor.interface";
+import { useSearchParams } from "react-router";
 
 interface ListState {
     hoverIdx: number;
@@ -27,6 +28,8 @@ function ReactorList() {
         lastSelectedIdx: 0,
     });
 
+    const [searchParams, setSearchParams] = useSearchParams();
+
     useEffect(() => {
         setListState(prev => ({
             ...prev,
@@ -34,46 +37,61 @@ function ReactorList() {
         }));
     }, [reactors]);
 
+    function convParamToSelectedList(param: string | null): boolean[] {
+        const selected: boolean[] = new Array(reactors.length).fill(false);
+        if (param) {
+            const idxs = param.split(",").map(v => Number.parseInt(v));
+            for (const idx of idxs) {
+                selected[idx] = true;
+            }
+        }
+        return selected;
+    }
+
+    function convSelectedListToParam(list: boolean[]): string {
+        return list.map((v, idx) => v ? idx.toString() : "").filter(v => v.length > 0).join(",");
+    }
+
     function selectSingle() {
-        setListState(prev => {
-            let newSelected: boolean[];
-            if (prev.reactorSelected[prev.hoverIdx]) {
-                newSelected = prev.reactorSelected.map(_ => false);
+        setSearchParams(prev => {
+            let selected: boolean[] = convParamToSelectedList(prev.get("reactors"));
+
+            if (selected[listState.hoverIdx]) {
+                selected = selected.map(_ => false);
             } else {
-                newSelected = prev.reactorSelected.map((_, idx) => idx === prev.hoverIdx);
+                selected = selected.map((_, idx) => idx === listState.hoverIdx);
             }
 
             return {
-                ...prev,
-                reactorSelected: newSelected,
-                lastSelectedIdx: prev.hoverIdx,
+                reactors: convSelectedListToParam(selected),
             };
         });
+        setListState(prev => ({ ...prev, lastSelectedIdx: prev.hoverIdx }));
     }
 
     function selectRange() {
-        setListState(prev => {
-            const min = Math.min(prev.hoverIdx, prev.lastSelectedIdx);
-            const max = Math.max(prev.hoverIdx, prev.lastSelectedIdx);
-            const list = [...prev.reactorSelected];
-            for (let i = 0; i < reactors.length; i++) {
-                list[i] = (i >= min && i <= max);
+        setSearchParams(prev => {
+            let selected = convParamToSelectedList(prev.get("reactors"));
+            const min = Math.min(listState.lastSelectedIdx, listState.hoverIdx);
+            const max = Math.max(listState.lastSelectedIdx, listState.hoverIdx);
+            for (let i = 0; i < selected.length; i++) {
+                selected[i] = (i >= min && i <= max);
             }
             return {
-                ...prev,
-                reactorSelected: list,
+                reactors: convSelectedListToParam(selected),
             };
         });
     }
 
     function selectMultiple() {
-        setListState(prev => {
+        setSearchParams(prev => {
+            let selected = convParamToSelectedList(prev.get("reactors"));
+            selected[listState.hoverIdx] = !selected[listState.hoverIdx];
             return {
-                ...prev,
-                reactorSelected: prev.reactorSelected.map((v, idx) => (idx === prev.hoverIdx) ? !v : v),
-                lastSelectedIdx: prev.hoverIdx,
+                reactors: convSelectedListToParam(selected),
             };
         });
+        setListState(prev => ({ ...prev, lastSelectedIdx: prev.hoverIdx }));
     }
 
     usePanelInput(input => {
@@ -113,7 +131,7 @@ function ReactorList() {
 
     function renderListItem(r: Reactor, idx: number) {
         const hovered = isFocused && idx === listState.hoverIdx;
-        const selected = listState.reactorSelected[idx];
+        const selected = convParamToSelectedList(searchParams.get("reactors"))[idx];
 
         let icon = "nf-fa-circle";
         let iconColor = "transparent";
