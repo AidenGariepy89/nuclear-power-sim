@@ -4,8 +4,10 @@ export interface TempReadings {
     preferedUnits: "fahrenheit" | "celsius";
 }
 
+export type TempStatus = "Safe" | "Caution" | "Danger" | "Meltdown";
+
 export interface TempRegion {
-    status: string;
+    status: TempStatus;
     /**
      * Stored as fahrenheit.
      */

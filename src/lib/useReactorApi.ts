@@ -6,19 +6,30 @@ import { type ReactorRodData } from "../types/ReactorRodData.interface";
 import { ApiKey } from "../secrets";
 import type { CoolantDataDto, FuelDto, OutputDto, PlantData, ReactorStateDto, RodData, TemperatureDto } from "../schemas";
 import type { ReactorLogs } from "../types/ReactorLogs.interface";
+import type { ReactorState } from "../types/ReactorState.type";
 
 const api = "https://nuclear.dacoder.io";
 
 export interface ReactorApi {
     getPlantName: () => string;
+    setPlantName: (name: string) => void;
     getReactors: () => Reactor[];
     getCoolant: () => Record<string, CoolantState>;
-    getRState: () => Record<string, string>;
+    getRState: () => Record<string, ReactorState>;
     getTemp: () => Record<string, TempReadings>;
     getPower: () => Record<string, number>;
     getLogs: () => ReactorLogs;
     getFuel: () => Record<string, number>;
     getRodData: () => Record<string, ReactorRodData>;
+    setCoolant: (reactorId: string, state: CoolantState) => void;
+    setReactorName: (reactorId: string, name: string) => void;
+    dropRod: (reactorId: string, count?: number) => void;
+    raiseRod: (reactorId: string, count?: number) => void;
+    emergencyShutdown: (reactorId: string) => void;
+    controlledShutdown: (reactorId: string) => void;
+    maintenance: (reactorId: string) => void;
+    refuel: (reactorId: string) => void;
+    startReactor: (reactorId: string) => void;
     versions: {
         plantName: number;
         reactors: number;
@@ -37,7 +48,7 @@ export function useReactorApi(): ReactorApi {
     const plantNameRef = useRef("");
     const reactorsRef = useRef<Reactor[]>([]);
     const coolantRef = useRef<Record<string, CoolantState>>({});
-    const rstateRef = useRef<Record<string, string>>({});
+    const rstateRef = useRef<Record<string, ReactorState>>({});
     const tempRef = useRef<Record<string, TempReadings>>({});
     const powerRef = useRef<Record<string, number>>({});
     const logsRef = useRef<ReactorLogs>({
@@ -302,7 +313,7 @@ export function useReactorApi(): ReactorApi {
                         })
                         .filter(v => v.reactor)
                         .map(v => ({ ...v, reactor: v.reactor! }))
-                        .sort((a, b) => b.timestamp.getUTCSeconds() - a.timestamp.getUTCSeconds());
+                        .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
 
                     logsRef.current.timeline = allLogs;
                 }
@@ -377,18 +388,126 @@ export function useReactorApi(): ReactorApi {
     }, [versions.reactors]);
 
     const reset = async () => {
+        plantNameRef.current = "";
+        reactorsRef.current = [];
+        coolantRef.current = {};
+        rstateRef.current = {};
+        tempRef.current = {};
+        powerRef.current = {};
+        logsRef.current = {
+            logsPerReactor: {},
+            timeline: [],
+        };
+        fuelRef.current = {};
+        rodsRef.current = {};
         setResets(prev => prev + 1);
+        setVersions({
+            plantName: 0,
+            reactors:  0,
+            coolant:   0,
+            rstate:    0,
+            temp:      0,
+            power:     0,
+            logs:      0,
+            fuel:      0,
+            rods:      0,
+        });
 
         await fetch(`${api}/reactors/reset?apiKey=${ApiKey}`, {
+            method: "POST",
+        });
+    };
+
+    const setPlantName = async (name: string) => {
+        const body = {
+            name,
+        };
+        await fetch(`${api}/reactors/plant-name?apiKey=${ApiKey}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+        });
+    };
+
+    const emergencyShutdown = async (reactorId: string) => {
+        await fetch(`${api}/reactors/emergency-shutdown/${reactorId}?apiKey=${ApiKey}`, {
+            method: "POST",
+        });
+    };
+
+    const setCoolant = async (reactorId: string, state: CoolantState) => {
+        const body = {
+            coolant: state,
+        };
+        await fetch(`${api}/reactors/coolant/${reactorId}?apiKey=${ApiKey}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
+            body: JSON.stringify(body),
+        });
+    };
+
+    const setReactorName = async (reactorId: string, name: string) => {
+        const body = {
+            name,
+        };
+        await fetch(`${api}/reactors/set-reactor-name/${reactorId}?apiKey=${ApiKey}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+        });
+    };
+
+    const dropRod = (reactorId: string, count?: number) => {
+        let c = count ?? 1;
+        for (let i = 0; i < c; i++) {
+            fetch(`${api}/reactors/drop-rod/${reactorId}?apiKey=${ApiKey}`, {
+                method: "POST",
+            });
+        }
+    };
+
+    const raiseRod = (reactorId: string, count?: number) => {
+        let c = count ?? 1;
+        for (let i = 0; i < c; i++) {
+            fetch(`${api}/reactors/raise-rod/${reactorId}?apiKey=${ApiKey}`, {
+                method: "POST",
+            });
+        }
+    };
+
+    const controlledShutdown = async (reactorId: string) => {
+        await fetch(`${api}/reactors/controlled-shutdown/${reactorId}?apiKey=${ApiKey}`, {
+            method: "POST",
+        });
+    };
+
+    const maintenance = async (reactorId: string) => {
+        await fetch(`${api}/reactors/maintenance/${reactorId}?apiKey=${ApiKey}`, {
+            method: "POST",
+        });
+    };
+
+    const refuel = async (reactorId: string) => {
+        await fetch(`${api}/reactors/refuel/${reactorId}?apiKey=${ApiKey}`, {
+            method: "POST",
+        });
+    };
+
+    const startReactor = async (reactorId: string) => {
+        await fetch(`${api}/reactors/start-reactor/${reactorId}?apiKey=${ApiKey}`, {
+            method: "POST",
         });
     };
 
     return {
         getPlantName: () => plantNameRef.current,
+        setPlantName,
         getReactors: () => reactorsRef.current,
         getCoolant: () => coolantRef.current,
         getRState: () => rstateRef.current,
@@ -397,6 +516,15 @@ export function useReactorApi(): ReactorApi {
         getLogs: () => logsRef.current,
         getFuel: () => fuelRef.current,
         getRodData: () => rodsRef.current,
+        emergencyShutdown,
+        setCoolant,
+        setReactorName,
+        dropRod,
+        raiseRod,
+        controlledShutdown,
+        maintenance,
+        refuel,
+        startReactor,
         versions,
         reset,
     };

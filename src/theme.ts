@@ -1,6 +1,6 @@
 import { type ThemeOptions } from '@mui/material/styles';
 
-const colors = {
+export const colors = {
     // Original theme colors
     blue1:    "#0b3954",
     blue2:    "#0f5e8c",

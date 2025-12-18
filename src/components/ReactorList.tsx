@@ -1,5 +1,5 @@
 import { List, ListItemButton, ListSubheader, Typography, useTheme } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { usePanelInput } from "../lib/usePanelInput";
 import { usePanel } from "./Panel";
 import Loading from "./Loading";
@@ -8,11 +8,11 @@ import { useReactorState } from "./ReactorStateProvider";
 import { useTemperatureStatus } from "./TemperatureProvider";
 import Blink from "./Blink";
 import type Reactor from "../types/Reactor.interface";
-import { useSearchParams } from "react-router";
+import { ReactorSelectorContext } from "./ReactorSelector";
+import { useFuel } from "./FuelProvider";
 
 interface ListState {
     hoverIdx: number;
-    reactorSelected: boolean[];
     lastSelectedIdx: number;
 }
 
@@ -20,82 +20,48 @@ function ReactorList() {
     const { loading, reactors } = useReactor();
     const rstate = useReactorState();
     const tempStatus = useTemperatureStatus();
+    const reactorFuel = useFuel();
     const { isFocused } = usePanel();
     const theme = useTheme();
     const [listState, setListState] = useState<ListState>({
         hoverIdx: 0,
-        reactorSelected: [],
         lastSelectedIdx: 0,
     });
 
-    const [searchParams, setSearchParams] = useSearchParams();
-
-    useEffect(() => {
-        setListState(prev => ({
-            ...prev,
-            reactorSelected: new Array(reactors.length).fill(false),
-        }));
-    }, [reactors]);
-
-    function convParamToSelectedList(param: string | null): boolean[] {
-        const selected: boolean[] = new Array(reactors.length).fill(false);
-        if (param) {
-            const idxs = param.split(",").map(v => Number.parseInt(v));
-            for (const idx of idxs) {
-                selected[idx] = true;
-            }
-        }
-        return selected;
-    }
-
-    function convSelectedListToParam(list: boolean[]): string {
-        return list.map((v, idx) => v ? idx.toString() : "").filter(v => v.length > 0).join(",");
-    }
+    const { isSelected, getSelectionList, setBySelectionList } = useContext(ReactorSelectorContext);
 
     function selectSingle() {
-        setSearchParams(prev => {
-            let selected: boolean[] = convParamToSelectedList(prev.get("reactors"));
+        let selected = getSelectionList();
 
-            if (selected[listState.hoverIdx]) {
-                selected = selected.map(_ => false);
-            } else {
-                selected = selected.map((_, idx) => idx === listState.hoverIdx);
-            }
+        if (selected[listState.hoverIdx]) {
+            selected = selected.map(_ => false);
+        } else {
+            selected = selected.map((_, idx) => idx === listState.hoverIdx);
+        }
 
-            return {
-                reactors: convSelectedListToParam(selected),
-            };
-        });
+        setBySelectionList(selected);
         setListState(prev => ({ ...prev, lastSelectedIdx: prev.hoverIdx }));
     }
 
     function selectRange() {
-        setSearchParams(prev => {
-            let selected = convParamToSelectedList(prev.get("reactors"));
-            const min = Math.min(listState.lastSelectedIdx, listState.hoverIdx);
-            const max = Math.max(listState.lastSelectedIdx, listState.hoverIdx);
-            for (let i = 0; i < selected.length; i++) {
-                selected[i] = (i >= min && i <= max);
-            }
-            return {
-                reactors: convSelectedListToParam(selected),
-            };
-        });
+        const selected = getSelectionList();
+        const min = Math.min(listState.lastSelectedIdx, listState.hoverIdx);
+        const max = Math.max(listState.lastSelectedIdx, listState.hoverIdx);
+        for (let i = 0; i < selected.length; i++) {
+            selected[i] = (i >= min && i <= max);
+        }
+        setBySelectionList(selected);
     }
 
     function selectMultiple() {
-        setSearchParams(prev => {
-            let selected = convParamToSelectedList(prev.get("reactors"));
-            selected[listState.hoverIdx] = !selected[listState.hoverIdx];
-            return {
-                reactors: convSelectedListToParam(selected),
-            };
-        });
+        const selected = getSelectionList();
+        selected[listState.hoverIdx] = !selected[listState.hoverIdx];
+        setBySelectionList(selected);
         setListState(prev => ({ ...prev, lastSelectedIdx: prev.hoverIdx }));
     }
 
     usePanelInput(input => {
-        if (input.down) {
+        if (input.down && listState.hoverIdx < reactors.length - 1) {
             setListState(prev => {
                 return {
                     ...prev,
@@ -104,7 +70,7 @@ function ReactorList() {
             });
             return true;
         }
-        if (input.up) {
+        if (input.up && listState.hoverIdx > 0) {
             setListState(prev => {
                 return {
                     ...prev,
@@ -125,36 +91,68 @@ function ReactorList() {
             selectSingle();
             return true;
         }
-
-        return false;
     });
 
     function renderListItem(r: Reactor, idx: number) {
         const hovered = isFocused && idx === listState.hoverIdx;
-        const selected = convParamToSelectedList(searchParams.get("reactors"))[idx];
+        const selected = isSelected(r);
 
         let icon = "nf-fa-circle";
         let iconColor = "transparent";
         let iconBlink = false;
-        let statusText: string|null = null;
+        let statusText: string[] = [];
         let statusTextColor = "primary.light";
         const state = rstate.state[r.id];
         const tstatus = tempStatus.currentStatus[r.id];
-        if (!rstate.loading && state) {
-            if (state === "Offline") {
-                iconColor = theme.palette.primary.light;
-                statusText = "Offline";
-            } else if (state === "Active") {
-                iconColor = theme.palette.success.main;
-            }
+        const fuel = reactorFuel.fuel[r.id];
+
+        if (state === "Active") {
+            iconColor = theme.palette.success.light;
         }
-        if (!tempStatus.loading && tstatus) {
-            if (tstatus === "Caution") {
-                iconColor = theme.palette.warning.main;
-                icon = "nf-cod-warning";
-                iconBlink = true;
-                statusText = "Hi Temp";
+
+        if (state === "Offline") {
+            iconColor = theme.palette.primary.light;
+            statusText.push("Offline");
+        } else if (state === "Emergency Shutdown") {
+            icon = "nf-cod-error";
+            iconColor = theme.palette.error.light;
+            statusText.push("Emergency Shutdown");
+            statusTextColor = "error.dark";
+        } else {
+            if (state === "Maintenance") {
+                icon = "nf-fa-wrench";
+                iconColor = theme.palette.warning.dark;
+                statusText.push("Maintenance Mode");
                 statusTextColor = "warning.dark";
+                iconBlink = true;
+            }
+
+            if (fuel !== undefined && fuel < 15) {
+                icon = "nf-cod-warning";
+                iconColor = theme.palette.warning.main;
+                statusText.push("Low Fuel");
+                statusTextColor = "warning.dark";
+                iconBlink = true;
+            }
+
+            if (tstatus === "Caution") {
+                icon = "nf-cod-warning";
+                iconColor = theme.palette.warning.main;
+                statusText.push("High Temps");
+                statusTextColor = "warning.dark";
+                iconBlink = true;
+            } else if (tstatus === "Danger") {
+                icon = "nf-cod-warning";
+                iconColor = theme.palette.error.main;
+                statusText.push("High Temps");
+                statusTextColor = "error.dark";
+                iconBlink = true;
+            } else if (tstatus === "Meltdown") {
+                icon = "nf-cod-warning";
+                iconColor = theme.palette.error.main;
+                statusText.push("Meltdown");
+                statusTextColor = "error.dark";
+                iconBlink = true;
             }
         }
 
@@ -167,6 +165,7 @@ function ReactorList() {
                     gap: "10px",
                     transition: "none",
                     padding: 0,
+                    paddingLeft: "5px",
                     margin: 0,
                     backgroundColor: hovered ? "primary.dark" : undefined,
                     "&:hover": {
@@ -206,9 +205,7 @@ function ReactorList() {
                     </Blink>
                 }
                 <Typography>{r.name}</Typography>
-                {statusText &&
-                    <Typography color={statusTextColor}>{statusText}</Typography>
-                }
+                <Typography color={statusTextColor}>{statusText.join(" | ")}</Typography>
             </ListItemButton>
         );
     }
@@ -219,12 +216,18 @@ function ReactorList() {
                 padding: "10px",
                 display: "flex",
                 flexDirection: "column",
-                width: "400px",
+                // width: "500px",
+                width: "100%",
                 height: "fit-content",
             }}
             subheader={
-                <ListSubheader>
-                    Reactors
+                <ListSubheader sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                }}>
+                    <Typography>Reactors</Typography>
+                    <Typography fontSize="12px">Shift, Ctrl to select multiple</Typography>
                 </ListSubheader>
             }
         >

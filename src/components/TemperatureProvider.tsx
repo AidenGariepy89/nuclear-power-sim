@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePowerPlantData } from "./PowerPlantDataProvider";
-import type { TempReadings } from "../types/Temperature";
+import type { TempReadings, TempStatus } from "../types/Temperature";
 
 interface TemperatureCtx {
     loading: boolean;
@@ -11,7 +11,7 @@ const TemperatureContext = createContext<TemperatureCtx>(null!);
 
 interface TemperatureStatusCtx {
     loading: boolean;
-    currentStatus: Record<string, string>;
+    currentStatus: Record<string, TempStatus>;
 }
 
 const TemperatureStatusContext = createContext<TemperatureStatusCtx>(null!);
@@ -26,7 +26,7 @@ export function useTemperatureStatus() {
 
 export function TemperatureProvider({ children }: React.PropsWithChildren) {
     const { versions, getTemp } = usePowerPlantData();
-    const tempStatusRef = useRef<Record<string, string>>({});
+    const tempStatusRef = useRef<Record<string, TempStatus>>({});
     const [tempStatusVersion, setTempStatusVersion] = useState(0);
 
     const tempCtx = useMemo(() => ({

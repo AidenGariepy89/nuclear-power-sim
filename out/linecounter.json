@@ -1,0 +1,603 @@
+{
+    "extension": "linecounter",
+    "version": "0.2.7",
+    "workspace": "c:\\Users\\aiden\\dev\\advanced-web-dev\\nuclear-power-sim",
+    "linecount": [
+        {
+            "version": "0.2.7",
+            "counttime": "2025-12-12 15:23:34",
+            "filesum": 45,
+            "codesum": 3392,
+            "commentsum": 123,
+            "blanksum": 785,
+            "statistics": {
+                ".lock": {
+                    "code": 1444,
+                    "comment": 6,
+                    "blank": 496
+                },
+                ".json": {
+                    "code": 87,
+                    "comment": 4,
+                    "blank": 4
+                },
+                ".svg": {
+                    "code": 2,
+                    "comment": 0,
+                    "blank": 0
+                },
+                ".ts": {
+                    "code": 533,
+                    "comment": 10,
+                    "blank": 85
+                },
+                ".html": {
+                    "code": 16,
+                    "comment": 0,
+                    "blank": 3
+                },
+                ".tsx": {
+                    "code": 1241,
+                    "comment": 11,
+                    "blank": 187
+                },
+                ".css": {
+                    "code": 28,
+                    "comment": 81,
+                    "blank": 5
+                },
+                "": {
+                    "code": 16,
+                    "comment": 10,
+                    "blank": 2
+                },
+                ".md": {
+                    "code": 3,
+                    "comment": 1,
+                    "blank": 2
+                },
+                ".js": {
+                    "code": 22,
+                    "comment": 0,
+                    "blank": 1
+                }
+            },
+            "filelist": [
+                {
+                    "blank": 2,
+                    "code": 15,
+                    "comment": 10,
+                    "filename": ".gitignore"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": ".ignore"
+                },
+                {
+                    "blank": 1,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "eslint.config.js"
+                },
+                {
+                    "blank": 3,
+                    "code": 16,
+                    "comment": 0,
+                    "filename": "index.html"
+                },
+                {
+                    "blank": 0,
+                    "code": 34,
+                    "comment": 0,
+                    "filename": "package.json"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "public\\vite.svg"
+                },
+                {
+                    "blank": 2,
+                    "code": 3,
+                    "comment": 1,
+                    "filename": "README.md"
+                },
+                {
+                    "blank": 3,
+                    "code": 23,
+                    "comment": 0,
+                    "filename": "src\\App.tsx"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "src\\assets\\react.svg"
+                },
+                {
+                    "blank": 5,
+                    "code": 25,
+                    "comment": 0,
+                    "filename": "src\\components\\Blink.tsx"
+                },
+                {
+                    "blank": 7,
+                    "code": 23,
+                    "comment": 1,
+                    "filename": "src\\components\\CoolantProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\FuelProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\Loading.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 23,
+                    "comment": 0,
+                    "filename": "src\\components\\LogsProvider.tsx"
+                },
+                {
+                    "blank": 10,
+                    "code": 46,
+                    "comment": 0,
+                    "filename": "src\\components\\Panel.tsx"
+                },
+                {
+                    "blank": 17,
+                    "code": 80,
+                    "comment": 0,
+                    "filename": "src\\components\\PanelManager.tsx"
+                },
+                {
+                    "blank": 35,
+                    "code": 211,
+                    "comment": 9,
+                    "filename": "src\\components\\PlantDataCollector.tsx"
+                },
+                {
+                    "blank": 4,
+                    "code": 58,
+                    "comment": 1,
+                    "filename": "src\\components\\PowerGauge.tsx"
+                },
+                {
+                    "blank": 4,
+                    "code": 15,
+                    "comment": 0,
+                    "filename": "src\\components\\PowerPlantDataProvider.tsx"
+                },
+                {
+                    "blank": 1,
+                    "code": 30,
+                    "comment": 0,
+                    "filename": "src\\components\\PowerPlantProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\PowerProvider.tsx"
+                },
+                {
+                    "blank": 18,
+                    "code": 221,
+                    "comment": 0,
+                    "filename": "src\\components\\ReactorList.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 28,
+                    "comment": 0,
+                    "filename": "src\\components\\ReactorProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\ReactorStateProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 23,
+                    "comment": 0,
+                    "filename": "src\\components\\RodDataProvider.tsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 57,
+                    "comment": 0,
+                    "filename": "src\\components\\StatusBanner.tsx"
+                },
+                {
+                    "blank": 11,
+                    "code": 55,
+                    "comment": 0,
+                    "filename": "src\\components\\TemperatureProvider.tsx"
+                },
+                {
+                    "blank": 5,
+                    "code": 28,
+                    "comment": 81,
+                    "filename": "src\\index.css"
+                },
+                {
+                    "blank": 3,
+                    "code": 13,
+                    "comment": 0,
+                    "filename": "src\\lib\\usePanelInput.ts"
+                },
+                {
+                    "blank": 55,
+                    "code": 346,
+                    "comment": 2,
+                    "filename": "src\\lib\\useReactorApi.ts"
+                },
+                {
+                    "blank": 1,
+                    "code": 12,
+                    "comment": 0,
+                    "filename": "src\\main.tsx"
+                },
+                {
+                    "blank": 27,
+                    "code": 223,
+                    "comment": 0,
+                    "filename": "src\\pages\\Dashboard.page.tsx"
+                },
+                {
+                    "blank": 16,
+                    "code": 57,
+                    "comment": 0,
+                    "filename": "src\\schemas.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "src\\secrets.ts"
+                },
+                {
+                    "blank": 5,
+                    "code": 77,
+                    "comment": 4,
+                    "filename": "src\\theme.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "src\\types\\CoolantState.type.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 4,
+                    "comment": 0,
+                    "filename": "src\\types\\Reactor.interface.ts"
+                },
+                {
+                    "blank": 2,
+                    "code": 10,
+                    "comment": 0,
+                    "filename": "src\\types\\ReactorLogs.interface.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 4,
+                    "comment": 0,
+                    "filename": "src\\types\\ReactorRodData.interface.ts"
+                },
+                {
+                    "blank": 3,
+                    "code": 15,
+                    "comment": 3,
+                    "filename": "src\\types\\Temperature.ts"
+                },
+                {
+                    "blank": 2,
+                    "code": 24,
+                    "comment": 2,
+                    "filename": "tsconfig.app.json"
+                },
+                {
+                    "blank": 0,
+                    "code": 7,
+                    "comment": 0,
+                    "filename": "tsconfig.json"
+                },
+                {
+                    "blank": 2,
+                    "code": 22,
+                    "comment": 2,
+                    "filename": "tsconfig.node.json"
+                },
+                {
+                    "blank": 1,
+                    "code": 5,
+                    "comment": 1,
+                    "filename": "vite.config.ts"
+                },
+                {
+                    "blank": 496,
+                    "code": 1444,
+                    "comment": 6,
+                    "filename": "yarn.lock"
+                }
+            ]
+        },
+        {
+            "version": "0.2.7",
+            "counttime": "2025-12-12 15:25:15",
+            "filesum": 37,
+            "codesum": 1856,
+            "commentsum": 112,
+            "blanksum": 283,
+            "statistics": {
+                ".ts": {
+                    "code": 533,
+                    "comment": 10,
+                    "blank": 85
+                },
+                ".tsx": {
+                    "code": 1241,
+                    "comment": 11,
+                    "blank": 187
+                },
+                ".css": {
+                    "code": 28,
+                    "comment": 81,
+                    "blank": 5
+                },
+                "": {
+                    "code": 16,
+                    "comment": 10,
+                    "blank": 2
+                },
+                ".html": {
+                    "code": 16,
+                    "comment": 0,
+                    "blank": 3
+                },
+                ".js": {
+                    "code": 22,
+                    "comment": 0,
+                    "blank": 1
+                }
+            },
+            "filelist": [
+                {
+                    "blank": 2,
+                    "code": 15,
+                    "comment": 10,
+                    "filename": ".gitignore"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": ".ignore"
+                },
+                {
+                    "blank": 1,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "eslint.config.js"
+                },
+                {
+                    "blank": 3,
+                    "code": 16,
+                    "comment": 0,
+                    "filename": "index.html"
+                },
+                {
+                    "blank": 3,
+                    "code": 23,
+                    "comment": 0,
+                    "filename": "src\\App.tsx"
+                },
+                {
+                    "blank": 5,
+                    "code": 25,
+                    "comment": 0,
+                    "filename": "src\\components\\Blink.tsx"
+                },
+                {
+                    "blank": 7,
+                    "code": 23,
+                    "comment": 1,
+                    "filename": "src\\components\\CoolantProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\FuelProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\Loading.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 23,
+                    "comment": 0,
+                    "filename": "src\\components\\LogsProvider.tsx"
+                },
+                {
+                    "blank": 10,
+                    "code": 46,
+                    "comment": 0,
+                    "filename": "src\\components\\Panel.tsx"
+                },
+                {
+                    "blank": 17,
+                    "code": 80,
+                    "comment": 0,
+                    "filename": "src\\components\\PanelManager.tsx"
+                },
+                {
+                    "blank": 35,
+                    "code": 211,
+                    "comment": 9,
+                    "filename": "src\\components\\PlantDataCollector.tsx"
+                },
+                {
+                    "blank": 4,
+                    "code": 58,
+                    "comment": 1,
+                    "filename": "src\\components\\PowerGauge.tsx"
+                },
+                {
+                    "blank": 4,
+                    "code": 15,
+                    "comment": 0,
+                    "filename": "src\\components\\PowerPlantDataProvider.tsx"
+                },
+                {
+                    "blank": 1,
+                    "code": 30,
+                    "comment": 0,
+                    "filename": "src\\components\\PowerPlantProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\PowerProvider.tsx"
+                },
+                {
+                    "blank": 18,
+                    "code": 221,
+                    "comment": 0,
+                    "filename": "src\\components\\ReactorList.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 28,
+                    "comment": 0,
+                    "filename": "src\\components\\ReactorProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 22,
+                    "comment": 0,
+                    "filename": "src\\components\\ReactorStateProvider.tsx"
+                },
+                {
+                    "blank": 6,
+                    "code": 23,
+                    "comment": 0,
+                    "filename": "src\\components\\RodDataProvider.tsx"
+                },
+                {
+                    "blank": 2,
+                    "code": 57,
+                    "comment": 0,
+                    "filename": "src\\components\\StatusBanner.tsx"
+                },
+                {
+                    "blank": 11,
+                    "code": 55,
+                    "comment": 0,
+                    "filename": "src\\components\\TemperatureProvider.tsx"
+                },
+                {
+                    "blank": 5,
+                    "code": 28,
+                    "comment": 81,
+                    "filename": "src\\index.css"
+                },
+                {
+                    "blank": 3,
+                    "code": 13,
+                    "comment": 0,
+                    "filename": "src\\lib\\usePanelInput.ts"
+                },
+                {
+                    "blank": 55,
+                    "code": 346,
+                    "comment": 2,
+                    "filename": "src\\lib\\useReactorApi.ts"
+                },
+                {
+                    "blank": 1,
+                    "code": 12,
+                    "comment": 0,
+                    "filename": "src\\main.tsx"
+                },
+                {
+                    "blank": 27,
+                    "code": 223,
+                    "comment": 0,
+                    "filename": "src\\pages\\Dashboard.page.tsx"
+                },
+                {
+                    "blank": 16,
+                    "code": 57,
+                    "comment": 0,
+                    "filename": "src\\schemas.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "src\\secrets.ts"
+                },
+                {
+                    "blank": 5,
+                    "code": 77,
+                    "comment": 4,
+                    "filename": "src\\theme.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 1,
+                    "comment": 0,
+                    "filename": "src\\types\\CoolantState.type.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 4,
+                    "comment": 0,
+                    "filename": "src\\types\\Reactor.interface.ts"
+                },
+                {
+                    "blank": 2,
+                    "code": 10,
+                    "comment": 0,
+                    "filename": "src\\types\\ReactorLogs.interface.ts"
+                },
+                {
+                    "blank": 0,
+                    "code": 4,
+                    "comment": 0,
+                    "filename": "src\\types\\ReactorRodData.interface.ts"
+                },
+                {
+                    "blank": 3,
+                    "code": 15,
+                    "comment": 3,
+                    "filename": "src\\types\\Temperature.ts"
+                },
+                {
+                    "blank": 1,
+                    "code": 5,
+                    "comment": 1,
+                    "filename": "vite.config.ts"
+                }
+            ]
+        }
+    ]
+}

@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router";
 import { PowerPlantDataProvider } from "./components/PowerPlantDataProvider";
 import { PowerPlantProvider } from "./components/PowerPlantProvider";
 import Dashboard from "./pages/Dashboard.page";
+import { ReactorSelector } from "./components/ReactorSelector";
 
 function App() {
     const theme = createTheme(themeOptions);
@@ -13,10 +14,12 @@ function App() {
             <CssBaseline />
             <PowerPlantDataProvider>
                 <PowerPlantProvider>
-                    <Routes>
-                        <Route path="/" element={<Dashboard />} />
-                        <Route path="/test" element={<div>Test</div>} />
-                    </Routes>
+                    <ReactorSelector>
+                        <Routes>
+                            <Route path="/" element={<Dashboard />} />
+                            <Route path="/test" element={<div>Test</div>} />
+                        </Routes>
+                    </ReactorSelector>
                 </PowerPlantProvider>
             </PowerPlantDataProvider>
         </ThemeProvider>

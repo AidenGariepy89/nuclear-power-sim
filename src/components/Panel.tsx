@@ -8,10 +8,16 @@ interface PanelContextType {
     registerHandler: (id: string, fn: PanelHandler | null) => void;
 }
 
-const PanelContext = createContext<PanelContextType>(null!);
+const PanelContext = createContext<PanelContextType>({
+    id: "",
+    isFocused: false,
+    registerHandler: () => {},
+});
 
 interface PanelProps {
     id: string;
+    hideOutline?: boolean;
+    style?: React.CSSProperties;
 }
 
 export function usePanel() {
@@ -19,7 +25,7 @@ export function usePanel() {
 }
 
 function Panel(props: PanelProps & React.PropsWithChildren) {
-    const { id, children } = props;
+    const { id, hideOutline, style, children } = props;
     const { focused, setFocused, registerHandler } = usePanelManager();
     const theme = useTheme();
 
@@ -36,9 +42,14 @@ function Panel(props: PanelProps & React.PropsWithChildren) {
                 borderWidth: "1px",
                 borderRadius: "5px",
                 borderStyle: "solid",
-                borderColor: isFocused ? theme.palette.secondary.light : theme.palette.secondary.dark,
+                borderColor: hideOutline ?
+                               "transparent"
+                             : isFocused ?
+                                 "white"
+                               : theme.palette.secondary.dark,
                 width: "fit-content",
                 height: "fit-content",
+                ...style,
             }}
         >
             <PanelContext.Provider value={{ id, isFocused, registerHandler: registerHandler }}>

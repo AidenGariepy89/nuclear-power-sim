@@ -1,3 +1,6 @@
+import type { ReactorState } from "./types/ReactorState.type";
+import type { TempStatus } from "./types/Temperature";
+
 export interface GlobalData {
     id: string;
     name: string;
@@ -11,7 +14,7 @@ export interface PlantData {
 export interface TemperatureInternal {
     amount: number;
     unit: "fahrenheit" | "celsius",
-    status: string;
+    status: TempStatus;
 }
 
 export interface TemperatureDto {
@@ -48,7 +51,7 @@ export interface FuelDto {
 }
 
 export interface ReactorStateDto {
-    state: string;
+    state: ReactorState;
 }
 
 export interface RodDataInternal {

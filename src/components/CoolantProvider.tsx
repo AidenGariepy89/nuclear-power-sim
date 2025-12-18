@@ -6,7 +6,7 @@ import { usePowerPlantData } from "./PowerPlantDataProvider";
 interface CoolantCtx {
     loading: boolean;
     coolant: Record<string, CoolantState>;
-    // setCoolantState: (id: string, state: CoolantState) => void;
+    setCoolant: (reactorId: string, state: CoolantState) => void;
 }
 
 const CoolantContext = createContext<CoolantCtx>(null!);
@@ -16,11 +16,12 @@ export function useCoolant() {
 }
 
 export function CoolantProvider({ children }: React.PropsWithChildren) {
-    const { versions, getCoolant } = usePowerPlantData();
+    const { versions, getCoolant, setCoolant } = usePowerPlantData();
 
     const value = useMemo(() => ({
         loading: versions.coolant == 0,
         coolant: getCoolant(),
+        setCoolant,
     }), [versions.coolant]);
 
     return (

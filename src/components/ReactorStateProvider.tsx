@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useMemo } from "react";
 import { usePowerPlantData } from "./PowerPlantDataProvider";
+import type { ReactorState } from "../types/ReactorState.type";
 
 interface ReactorStateCtx {
     loading: boolean;
-    state: Record<string, string>;
+    state: Record<string, ReactorState>;
 }
 
 const ReactorStateContext = createContext<ReactorStateCtx>(null!);

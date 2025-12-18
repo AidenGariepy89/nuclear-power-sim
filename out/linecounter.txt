@@ -1,0 +1,130 @@
+===============================================================================
+EXTENSION NAME : linecounter
+EXTENSION VERSION : 0.2.7
+-------------------------------------------------------------------------------
+count time : 2025-12-12 15:23:34
+count workspace : c:\Users\aiden\dev\advanced-web-dev\nuclear-power-sim
+total files : 45
+total code lines : 3392
+total comment lines : 123
+total blank lines : 785
+
+    statistics
+   |      extension|     total code|  total comment|    total blank|percent|
+   -------------------------------------------------------------------------
+   |          .lock|           1444|              6|            496|     43|
+   |          .json|             87|              4|              4|    2.6|
+   |           .svg|              2|              0|              0|  0.059|
+   |            .ts|            533|             10|             85|     16|
+   |          .html|             16|              0|              3|   0.47|
+   |           .tsx|           1241|             11|            187|     37|
+   |           .css|             28|             81|              5|   0.83|
+   |               |             16|             10|              2|   0.47|
+   |            .md|              3|              1|              2|  0.088|
+   |            .js|             22|              0|              1|   0.65|
+   -------------------------------------------------------------------------
+.gitignore, code is 15, comment is 10, blank is 2.
+.ignore, code is 1, comment is 0, blank is 0.
+eslint.config.js, code is 22, comment is 0, blank is 1.
+index.html, code is 16, comment is 0, blank is 3.
+package.json, code is 34, comment is 0, blank is 0.
+public\vite.svg, code is 1, comment is 0, blank is 0.
+README.md, code is 3, comment is 1, blank is 2.
+src\App.tsx, code is 23, comment is 0, blank is 3.
+src\assets\react.svg, code is 1, comment is 0, blank is 0.
+src\components\Blink.tsx, code is 25, comment is 0, blank is 5.
+src\components\CoolantProvider.tsx, code is 23, comment is 1, blank is 7.
+src\components\FuelProvider.tsx, code is 22, comment is 0, blank is 6.
+src\components\Loading.tsx, code is 22, comment is 0, blank is 6.
+src\components\LogsProvider.tsx, code is 23, comment is 0, blank is 6.
+src\components\Panel.tsx, code is 46, comment is 0, blank is 10.
+src\components\PanelManager.tsx, code is 80, comment is 0, blank is 17.
+src\components\PlantDataCollector.tsx, code is 211, comment is 9, blank is 35.
+src\components\PowerGauge.tsx, code is 58, comment is 1, blank is 4.
+src\components\PowerPlantDataProvider.tsx, code is 15, comment is 0, blank is 4.
+src\components\PowerPlantProvider.tsx, code is 30, comment is 0, blank is 1.
+src\components\PowerProvider.tsx, code is 22, comment is 0, blank is 6.
+src\components\ReactorList.tsx, code is 221, comment is 0, blank is 18.
+src\components\ReactorProvider.tsx, code is 28, comment is 0, blank is 6.
+src\components\ReactorStateProvider.tsx, code is 22, comment is 0, blank is 6.
+src\components\RodDataProvider.tsx, code is 23, comment is 0, blank is 6.
+src\components\StatusBanner.tsx, code is 57, comment is 0, blank is 2.
+src\components\TemperatureProvider.tsx, code is 55, comment is 0, blank is 11.
+src\index.css, code is 28, comment is 81, blank is 5.
+src\lib\usePanelInput.ts, code is 13, comment is 0, blank is 3.
+src\lib\useReactorApi.ts, code is 346, comment is 2, blank is 55.
+src\main.tsx, code is 12, comment is 0, blank is 1.
+src\pages\Dashboard.page.tsx, code is 223, comment is 0, blank is 27.
+src\schemas.ts, code is 57, comment is 0, blank is 16.
+src\secrets.ts, code is 1, comment is 0, blank is 0.
+src\theme.ts, code is 77, comment is 4, blank is 5.
+src\types\CoolantState.type.ts, code is 1, comment is 0, blank is 0.
+src\types\Reactor.interface.ts, code is 4, comment is 0, blank is 0.
+src\types\ReactorLogs.interface.ts, code is 10, comment is 0, blank is 2.
+src\types\ReactorRodData.interface.ts, code is 4, comment is 0, blank is 0.
+src\types\Temperature.ts, code is 15, comment is 3, blank is 3.
+tsconfig.app.json, code is 24, comment is 2, blank is 2.
+tsconfig.json, code is 7, comment is 0, blank is 0.
+tsconfig.node.json, code is 22, comment is 2, blank is 2.
+vite.config.ts, code is 5, comment is 1, blank is 1.
+yarn.lock, code is 1444, comment is 6, blank is 496.
+===============================================================================
+===============================================================================
+EXTENSION NAME : linecounter
+EXTENSION VERSION : 0.2.7
+-------------------------------------------------------------------------------
+count time : 2025-12-12 15:25:15
+count workspace : c:\Users\aiden\dev\advanced-web-dev\nuclear-power-sim
+total files : 37
+total code lines : 1856
+total comment lines : 112
+total blank lines : 283
+
+    statistics
+   |      extension|     total code|  total comment|    total blank|percent|
+   -------------------------------------------------------------------------
+   |            .ts|            533|             10|             85|     29|
+   |           .tsx|           1241|             11|            187|     67|
+   |           .css|             28|             81|              5|    1.5|
+   |               |             16|             10|              2|   0.86|
+   |          .html|             16|              0|              3|   0.86|
+   |            .js|             22|              0|              1|    1.2|
+   -------------------------------------------------------------------------
+.gitignore, code is 15, comment is 10, blank is 2.
+.ignore, code is 1, comment is 0, blank is 0.
+eslint.config.js, code is 22, comment is 0, blank is 1.
+index.html, code is 16, comment is 0, blank is 3.
+src\App.tsx, code is 23, comment is 0, blank is 3.
+src\components\Blink.tsx, code is 25, comment is 0, blank is 5.
+src\components\CoolantProvider.tsx, code is 23, comment is 1, blank is 7.
+src\components\FuelProvider.tsx, code is 22, comment is 0, blank is 6.
+src\components\Loading.tsx, code is 22, comment is 0, blank is 6.
+src\components\LogsProvider.tsx, code is 23, comment is 0, blank is 6.
+src\components\Panel.tsx, code is 46, comment is 0, blank is 10.
+src\components\PanelManager.tsx, code is 80, comment is 0, blank is 17.
+src\components\PlantDataCollector.tsx, code is 211, comment is 9, blank is 35.
+src\components\PowerGauge.tsx, code is 58, comment is 1, blank is 4.
+src\components\PowerPlantDataProvider.tsx, code is 15, comment is 0, blank is 4.
+src\components\PowerPlantProvider.tsx, code is 30, comment is 0, blank is 1.
+src\components\PowerProvider.tsx, code is 22, comment is 0, blank is 6.
+src\components\ReactorList.tsx, code is 221, comment is 0, blank is 18.
+src\components\ReactorProvider.tsx, code is 28, comment is 0, blank is 6.
+src\components\ReactorStateProvider.tsx, code is 22, comment is 0, blank is 6.
+src\components\RodDataProvider.tsx, code is 23, comment is 0, blank is 6.
+src\components\StatusBanner.tsx, code is 57, comment is 0, blank is 2.
+src\components\TemperatureProvider.tsx, code is 55, comment is 0, blank is 11.
+src\index.css, code is 28, comment is 81, blank is 5.
+src\lib\usePanelInput.ts, code is 13, comment is 0, blank is 3.
+src\lib\useReactorApi.ts, code is 346, comment is 2, blank is 55.
+src\main.tsx, code is 12, comment is 0, blank is 1.
+src\pages\Dashboard.page.tsx, code is 223, comment is 0, blank is 27.
+src\schemas.ts, code is 57, comment is 0, blank is 16.
+src\secrets.ts, code is 1, comment is 0, blank is 0.
+src\theme.ts, code is 77, comment is 4, blank is 5.
+src\types\CoolantState.type.ts, code is 1, comment is 0, blank is 0.
+src\types\Reactor.interface.ts, code is 4, comment is 0, blank is 0.
+src\types\ReactorLogs.interface.ts, code is 10, comment is 0, blank is 2.
+src\types\ReactorRodData.interface.ts, code is 4, comment is 0, blank is 0.
+src\types\Temperature.ts, code is 15, comment is 3, blank is 3.
+vite.config.ts, code is 5, comment is 1, blank is 1.
+===============================================================================

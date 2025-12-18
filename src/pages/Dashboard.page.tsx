@@ -1,88 +1,247 @@
-import { Box, Button, Typography, useTheme } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import StatusBanner from "../components/StatusBanner";
-import ReactorList from "../components/ReactorList";
 import { PanelManager, type FallbackInputHandler } from "../components/PanelManager";
 import Panel from "../components/Panel";
 import { useReactor } from "../components/ReactorProvider";
-import { useCoolant } from "../components/CoolantProvider";
 import Loading from "../components/Loading";
-import { useReactorState } from "../components/ReactorStateProvider";
-import { useTemperature } from "../components/TemperatureProvider";
-import { usePower } from "../components/PowerProvider";
-import { useLogs } from "../components/LogsProvider";
-import { useFuel } from "../components/FuelProvider";
+import TextInput from "../components/TextInput";
+import ReactorList from "../components/ReactorList";
+import PowerGauge from "../components/PowerGauge";
+import Logs from "../components/Logs";
 import { useRodData } from "../components/RodDataProvider";
+import { useFuel } from "../components/FuelProvider";
 import { fToC } from "../types/Temperature";
+import { useTemperature } from "../components/TemperatureProvider";
+import { useReactorState } from "../components/ReactorStateProvider";
+import { useCoolant } from "../components/CoolantProvider";
+import EmergencyShutdown from "../components/EmergencyShutdown";
+import Operations from "../components/Operations";
+import { usePanelInput } from "../lib/usePanelInput";
+import { useReactorSelector } from "../components/ReactorSelector";
+
+interface NavNode {
+    up?: string;
+    down?: string;
+    left?: string;
+    right?: string;
+}
 
 function Dashboard() {
-    const theme = useTheme();
+    const { loading, plantName, setPlantName } = useReactor();
 
-    const { plantName, reset } = useReactor();
-
-    const reactorMessageText = "All systems nominal";
-    const reactorMessage = (
-        <Typography>
-            <Box component="span" sx={{ color: "primary.light", fontWeight: "bold", padding: 0 }}>REACTOR STATUS </Box>
-            : {reactorMessageText}
-        </Typography>
-    );
+    const nav: Record<string, NavNode> = {
+        "reactor-list": {
+            up: "plant-name",
+            right: "power-gauge",
+            down: "logs",
+        },
+        "plant-name": {
+            down: "power-gauge",
+            left: "reactor-list",
+            right: "ops",
+        },
+        "power-gauge": {
+            left: "reactor-list",
+            up: "plant-name",
+            down: "rstate",
+            right: "ops",
+        },
+        "logs": {
+            up: "reactor-list",
+        },
+        "e-shutdown": {
+            up: "rstate",
+            left: "reactor-list",
+            right: "ops",
+        },
+        "ops": {
+            up: "temp",
+            left: "power-gauge",
+            down: "coolant",
+        },
+        "coolant": {
+            up: "ops",
+            left: "e-shutdown",
+            right: "fuel",
+            down: "reset",
+        },
+        "temp": {
+            up: "plant-name",
+            down: "ops",
+            left: "power-gauge",
+        },
+        "fuel": {
+            up: "ops",
+            left: "coolant",
+            right: "rods",
+            down: "reset",
+        },
+        "rods": {
+            up: "ops",
+            left: "fuel",
+            right: "reset",
+            down: "reset",
+        },
+        "reset": {
+            up: "ops",
+            left: "e-shutdown",
+        },
+        "rstate": {
+            up: "power-gauge",
+            left: "reactor-list",
+            right: "ops",
+            down: "e-shutdown",
+        },
+        "--fallback--": {
+            up: "reactor-list",
+            down: "reactor-list",
+            left: "reactor-list",
+            right: "reactor-list",
+        },
+    };
 
     const fallback: FallbackInputHandler = (input, focused, setFocused) => {
-        input;
-        focused;
-        setFocused;
+        let dir: "left" | "right" | "up" | "down" | null = null;
+
+        if (input.up) {
+            dir = "up";
+        }
+        if (input.down) {
+            dir = "down";
+        }
+        if (input.left) {
+            dir = "left";
+        }
+        if (input.right) {
+            dir = "right";
+        }
+
+        if (dir) {
+            if (focused) {
+                const node = nav[focused] ?? nav["--fallback--"];
+                if (node) {
+                    const link = node[dir];
+                    if (link) {
+                        setFocused(link);
+                        return true;
+                    }
+                }
+            } else {
+            }
+        }
+
+        return false;
     };
 
     return (
-        <PanelManager defaultFocused="reactor-list" fallbackInputHandler={fallback}>
+        <PanelManager
+            defaultFocused="reactor-list"
+            fallbackInputHandler={fallback}
+        >
             <Box sx={{
                 height: "100vh",
                 display: "flex",
                 flexDirection: "column",
+                justifyContent: "center",
             }}>
-                <StatusBanner color={theme.palette.primary.main}>{reactorMessage}</StatusBanner>
+                <StatusBanner />
 
-                <Typography sx={{ textAlign: "center", margin: "10px" }}>{plantName}</Typography>
+                <Box sx={{ display: "flex", justifyContent: "center", paddingTop: "20px" }}>
+                    <Panel id="plant-name">
+                        <Box sx={{ display: "flex", gap: "10px", padding: "10px" }}>
+                            {loading ?
+                                <>
+                                    <Typography color="secondary">Loading Power Plant: </Typography>
+                                    <Loading />
+                                </>
+                                :
+                                <TextInput
+                                    value={plantName}
+                                    setValue={setPlantName}
+                                />
+                            }
+                        </Box>
+                    </Panel>
+                </Box>
 
-                <div style={{
-                    display: "grid",
-                    gridTemplateColumns: "auto auto auto auto",
-                    gridTemplateRows: "auto auto auto",
-                    gap: "20px",
-                    padding: "20px",
-                    flexWrap: "wrap",
-                }}>
-                    <Panel id="reactor-list">
-                        <ReactorList />
-                    </Panel>
-                    <Panel id="coolant">
-                        <CoolantTest />
-                    </Panel>
-                    <Panel id="rstate">
-                        <RStateTest />
-                    </Panel>
-                    <Panel id="temp">
-                        <TempTest />
-                    </Panel>
-                    <Panel id="power">
-                        <PowerTest />
-                    </Panel>
-                    <Panel id="logs">
-                        <LogsTest />
-                    </Panel>
-                    <Panel id="fuel">
-                        <FuelTest />
-                    </Panel>
-                    <Panel id="rods">
-                        <RodsTest />
-                    </Panel>
-                    <Panel id="reset">
-                        <Button onClick={reset}>Reset</Button>
-                    </Panel>
-                </div>
+                <Box
+                    sx={{
+                        display: "flex",
+                        padding: "20px",
+                        gap: "20px",
+                        height: "80vh",
+                    }}
+                >
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "20px",
+                            width: "500px",
+                        }}
+                    >
+                        <Panel id="reactor-list" style={{ width: "100%" }}>
+                            <ReactorList />
+                        </Panel>
+                        <Panel id="logs" style={{ flexGrow: 1, width: "100%" }}>
+                            <Logs />
+                        </Panel>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "20px",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            // width: "500px",
+                        }}
+                    >
+                        <Panel id="power-gauge">
+                            <PowerGauge />
+                        </Panel>
+                        <Panel id="rstate">
+                            <RStateTest />
+                        </Panel>
+                        <Panel id="e-shutdown">
+                            <EmergencyShutdown />
+                        </Panel>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "20px",
+                            flex: 1,
+                        }}
+                    >
+                        <Panel id="temp" style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+                            <TempTest />
+                        </Panel>
+                        <Panel id="ops" style={{ width: "100%" }}>
+                            <Operations />
+                        </Panel>
+                        <Box style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+                            <Panel id="coolant">
+                                <CoolantTest />
+                            </Panel>
+                            <Panel id="fuel">
+                                <FuelTest />
+                            </Panel>
+                            <Panel id="rods">
+                                <RodsTest />
+                            </Panel>
+                        </Box>
+                        <Panel id="reset">
+                            <ResetBtn />
+                        </Panel>
+                    </Box>
+                </Box>
 
                 <Box sx={{ marginTop: "auto" }}>
-                    <StatusBanner color={theme.palette.primary.main}>{reactorMessage}</StatusBanner>
+                    <StatusBanner />
                 </Box>
             </Box>
         </PanelManager>
@@ -91,15 +250,15 @@ function Dashboard() {
 
 function CoolantTest() {
     const { loading, coolant } = useCoolant();
-    const { reactors } = useReactor();
+    const filtered = useReactorSelector(coolant);
 
     return (
-        <div style={{ fontSize: "12px" }}>
+        <div style={{ fontSize: "12px", padding: "10px" }}>
             Coolant
-            {loading ? <Loading /> : reactors.map(r => 
-                <div key={r.id}>
-                    {r.name} : {coolant[r.id]}
-                </div>
+            {loading ? <Loading /> : filtered.map(r => 
+                <Box key={r.reactor?.id}>
+                    {r.reactor?.name} : {r.entry}
+                </Box>
             )}
         </div>
     );
@@ -107,14 +266,14 @@ function CoolantTest() {
 
 function RStateTest() {
     const { loading, state } = useReactorState();
-    const { reactors } = useReactor();
+    const filtered = useReactorSelector(state);
 
     return (
-        <div style={{ fontSize: "12px" }}>
+        <div style={{ fontSize: "12px", padding: "10px" }}>
             State
-            {loading ? <Loading /> : reactors.map(r => 
-                <div key={r.id}>
-                    {r.name} : {state[r.id]}
+            {loading ? <Loading /> : filtered.map(r => 
+                <div key={r.reactor?.id}>
+                    {r.reactor?.name} : {r.entry}
                 </div>
             )}
         </div>
@@ -123,30 +282,30 @@ function RStateTest() {
 
 function TempTest() {
     const { loading, temp } = useTemperature();
-    const { reactors } = useReactor();
+    const filtered = useReactorSelector(temp);
 
     return (
-        <div style={{ fontSize: "12px" }}>
+        <div style={{ fontSize: "12px", padding: "10px" }}>
             Temperature
-            {loading ? <Loading /> : reactors.map(r => { 
-                if (temp[r.id] === undefined || temp[r.id].regions.length === 0) {
+            {loading ? <Loading /> : filtered.map(r => { 
+                if (!r.reactor || r.entry === undefined || r.entry.regions.length === 0) {
                     return (
-                        <div key={r.id}>
-                            {r.name} : No Data
+                        <div key={r.reactor?.id}>
+                            {r.reactor?.name} : No Data
                         </div>
                     );
                 }
 
-                const last = temp[r.id].regions[temp[r.id].regions.length - 1];
-                const unit = temp[r.id].preferedUnits === "fahrenheit" ? "F" : "C";
+                const last = r.entry.regions[r.entry.regions.length - 1];
+                const unit = r.entry.preferedUnits === "fahrenheit" ? "F" : "C";
                 let val = last.values[last.values.length - 1];
                 if (unit === "C") {
                     val = fToC(val);
                 }
 
                 return (
-                    <div key={r.id}>
-                        {r.name} : {`${val ?? "No Data"}°${unit}`} [{last.status}]
+                    <div key={r.reactor.id}>
+                        {r.reactor.name} : {`${val ?? "No Data"}°${unit}`} [{last.status}]
                     </div>
                 );
             })}
@@ -154,73 +313,16 @@ function TempTest() {
     );
 }
 
-function PowerTest() {
-    const { loading, power } = usePower();
-    const { reactors } = useReactor();
-
-    return (
-        <div style={{ fontSize: "12px" }}>
-            Power
-            {loading ? <Loading /> : reactors.map(r => 
-                <div key={r.id}>
-                    {r.name} : {power[r.id]}
-                </div>
-            )}
-        </div>
-    );
-}
-
-function LogsTest() {
-    const { loading, logs } = useLogs();
-
-    if (loading) {
-        return <div>
-            Logs
-            <Loading />
-        </div>;
-    }
-
-    const timestamp = (t: Date): string => {
-        return `${t.getMonth()}/${t.getDate()}/${t.getFullYear()} `
-            + `${t.getHours()}:${t.getMinutes()}:${t.getSeconds()}`;
-    };
-
-    return (
-        <div>
-            Logs
-            <div
-                style={{
-                    overflow: "scroll",
-                    maxWidth: "500px",
-                    height: "200px",
-                }}
-            >
-                {logs.timeline.map(l =>
-                    <Box key={l.timestamp.toString()} sx={{
-                        display: "flex",
-                        gap: "10px",
-                        textWrap: "nowrap",
-                    }}>
-                        <Typography fontSize="10px">{timestamp(l.timestamp)}</Typography>
-                        <Typography fontSize="10px">[{l.reactor.name}]</Typography>
-                        <Typography fontSize="10px">{l.message}</Typography>
-                    </Box>
-                )}
-            </div>
-        </div>
-    );
-}
-
 function FuelTest() {
     const { loading, fuel } = useFuel();
-    const { reactors } = useReactor();
+    const filtered = useReactorSelector(fuel);
 
     return (
-        <div style={{ fontSize: "12px" }}>
+        <div style={{ fontSize: "12px", padding: "10px" }}>
             Fuel
-            {loading ? <Loading /> : reactors.map(r => 
-                <div key={r.id}>
-                    {r.name} : {fuel[r.id]?.toFixed(1)}%
+            {loading ? <Loading /> : filtered.map(r => 
+                <div key={r.reactor?.id}>
+                    {r.reactor?.name} : {r.entry.toFixed(1)}%
                 </div>
             )}
         </div>
@@ -229,17 +331,32 @@ function FuelTest() {
 
 function RodsTest() {
     const { loading, rods } = useRodData();
-    const { reactors } = useReactor();
+    const filtered = useReactorSelector(rods);
 
     return (
-        <div style={{ fontSize: "12px" }}>
+        <div style={{ fontSize: "12px", padding: "10px" }}>
             Rods
-            {loading ? <Loading /> : reactors.map(r => 
-                <div key={r.id}>
-                    {r.name} : (in: {rods[r.id]?.in}, out: {rods[r.id]?.out})
+            {loading ? <Loading /> : filtered.map(r => 
+                <div key={r.reactor?.id}>
+                    {r.reactor?.name} : (in: {r.entry.in}, out: {r.entry.out})
                 </div>
             )}
         </div>
+    );
+}
+
+function ResetBtn() {
+    const { reset } = useReactor();
+
+    usePanelInput(input => {
+        if (input.enter) {
+            reset();
+            return true;
+        }
+    });
+
+    return (
+        <Button onClick={reset}>Reset</Button>
     );
 }
 

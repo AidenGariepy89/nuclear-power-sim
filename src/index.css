@@ -29,6 +29,10 @@ body::before {
     z-index: 9999;
 }
 
+.input-hover-pointer:hover {
+    cursor: pointer;
+}
+
 /* * { */
 /*     text-shadow: 0.5px 0 0 red, -0.5px 0 0 blue; */
 /* } */
